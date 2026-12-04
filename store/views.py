@@ -1,5 +1,8 @@
 from django.shortcuts import render
 
-# Create your views here.
-def home (request):
-    return render(request, 'home.html', {})
+from .models import Product
+
+
+def home(request):
+    products = Product.objects.select_related("category").order_by("name", "pk")
+    return render(request, "home.html", {"products": products})

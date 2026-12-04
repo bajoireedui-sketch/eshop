@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -15,7 +16,22 @@
 
         <section>
             <h2>Бүтээгдэхүүн</h2>
-            <p>Бүтээгдэхүүний жагсаалт энд харагдана.</p>
+            {% for product in products %}
+                <article>
+                    <h3>{{ product.name }}</h3>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="240" loading="lazy">
+                    {% elif product.name == 'Samsung Galaxy S23 Ultra' %}
+                        <img src="{% static 'store/samsung-galaxy-s23-ultra.jpg' %}" alt="{{ product.name }}" width="240" height="240" loading="lazy">
+                    {% endif %}
+                    <p>{{ product.category.name }} · {{ product.price|floatformat:'-2g' }} ₮</p>
+                    {% if product.description %}
+                        <p>{{ product.description }}</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p>Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>
+            {% endfor %}
         </section>
     </main>
 </body>
