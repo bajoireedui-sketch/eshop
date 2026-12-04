@@ -1,2 +1,5 @@
-pip install -r requirements.txt
-python3.9 manage.py collectstatic --noinput
+#!/usr/bin/env bash
+set -e
+
+python -m pip install -r requirements.txt
+python manage.py collectstatic --noinput
