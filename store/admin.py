@@ -1,3 +1,40 @@
+from django import forms
 from django.contrib import admin
 
-# Register your models here.
+from .models import Category, Customer, Order, Product
+
+
+class CustomerAdminForm(forms.ModelForm):
+    new_password = forms.CharField(
+        label="Password",
+        required=False,
+        strip=False,
+        widget=forms.PasswordInput,
+        help_text="Leave blank when editing to keep the current password.",
+    )
+
+    class Meta:
+        model = Customer
+        fields = ("first_name", "last_name", "email", "phone", "new_password")
+
+    def clean_new_password(self):
+        password = self.cleaned_data["new_password"]
+        if self.instance._state.adding and not password:
+            raise forms.ValidationError("Enter a password for the new customer.")
+        return password
+
+    def save(self, commit=True):
+        password = self.cleaned_data.get("new_password")
+        if password:
+            self.instance.set_password(password)
+        return super().save(commit=commit)
+
+
+class CustomerAdmin(admin.ModelAdmin):
+    form = CustomerAdminForm
+
+
+admin.site.register(Category)
+admin.site.register(Customer, CustomerAdmin)
+admin.site.register(Order)
+admin.site.register(Product)
