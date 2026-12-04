@@ -2,36 +2,51 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Дэлгүүр | Нүүр хуудас</title>
+    <title>Цахим худалдааны веб</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-    <header>
-        <a href="{% url 'home' %}">Миний дэлгүүр</a>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">Миний дэлгүүр</a>
+            <a class="nav-link" href="#products">Бүтээгдэхүүн</a>
+        </div>
+    </nav>
+
+    <header class="bg-dark text-white text-center py-5">
+        <div class="container my-5">
+            <h1 class="display-4 fw-bolder mb-0">Дэлгүүрт тавтай морил!</h1>
+        </div>
     </header>
 
-    <main>
-        <h1>Дэлгүүрт тавтай морил!</h1>
-
-        <section>
-            <h2>Бүтээгдэхүүн</h2>
-            {% for product in products %}
-                <article>
-                    <h3>{{ product.name }}</h3>
-                    {% if product.image %}
-                        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="240" loading="lazy">
-                    {% elif product.name == 'Samsung Galaxy S23 Ultra' %}
-                        <img src="{% static 'store/samsung-galaxy-s23-ultra.jpg' %}" alt="{{ product.name }}" width="240" height="240" loading="lazy">
-                    {% endif %}
-                    <p>{{ product.category.name }} · {{ product.price|floatformat:'-2g' }} ₮</p>
-                    {% if product.description %}
-                        <p>{{ product.description }}</p>
-                    {% endif %}
-                </article>
-            {% empty %}
-                <p>Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>
-            {% endfor %}
+    <main class="container py-5" id="products">
+        <section aria-label="Бүтээгдэхүүн">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                {% for product in products %}
+                    <article class="col">
+                        <div class="card h-100">
+                            {% if product.image %}
+                                <img class="img-fluid d-block mx-auto" src="{{ product.image.url }}" alt="{{ product.name }}" width="240" loading="lazy">
+                            {% elif product.name == 'Samsung Galaxy S23 Ultra' %}
+                                <img class="img-fluid d-block mx-auto" src="{% static 'store/samsung-galaxy-s23-ultra.jpg' %}" alt="{{ product.name }}" width="240" height="240" loading="lazy">
+                            {% endif %}
+                            <div class="card-body p-4 text-center">
+                                <h3 class="h5 card-title">{{ product.name }}</h3>
+                                <p class="card-text">{{ product.category.name }} · {{ product.price|floatformat:'-2g' }} ₮</p>
+                                {% if product.description %}
+                                    <p class="card-text">{{ product.description }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p class="col">Одоогоор бүртгэгдсэн бүтээгдэхүүн алга.</p>
+                {% endfor %}
+            </div>
         </section>
     </main>
 </body>
