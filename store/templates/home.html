@@ -1,22 +1,7 @@
+{% extends "layout.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="mn">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Цахим худалдааны веб</title>
-    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
-<body>
-    <nav class="navbar navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">Миний дэлгүүр</a>
-            <a class="nav-link" href="#products">Бүтээгдэхүүн</a>
-        </div>
-    </nav>
 
+{% block content %}
     <header class="bg-dark text-white text-center py-5">
         <div class="container my-5">
             <h1 class="display-4 fw-bolder mb-0">Дэлгүүрт тавтай морил!</h1>
@@ -29,6 +14,9 @@
                 {% for product in products %}
                     <article class="col">
                         <div class="card h-100">
+                            {% if product.is_sale and product.sale_price != None %}
+                                <span class="badge bg-danger position-absolute top-0 end-0 m-2">Хямдарсан</span>
+                            {% endif %}
                             {% if product.image %}
                                 <img class="img-fluid d-block mx-auto" src="{{ product.image.url }}" alt="{{ product.name }}" width="240" loading="lazy">
                             {% elif product.name == 'Samsung Galaxy S23 Ultra' %}
@@ -36,7 +24,14 @@
                             {% endif %}
                             <div class="card-body p-4 text-center">
                                 <h3 class="h5 card-title">{{ product.name }}</h3>
-                                <p class="card-text">{{ product.category.name }} · {{ product.price|floatformat:'-2g' }} ₮</p>
+                                <p class="card-text">{{ product.category.name }} ·
+                                    {% if product.is_sale and product.sale_price != None %}
+                                        <s class="text-muted">{{ product.price|floatformat:'-2g' }} ₮</s>
+                                        <strong>{{ product.sale_price|floatformat:'-2g' }} ₮</strong>
+                                    {% else %}
+                                        {{ product.price|floatformat:'-2g' }} ₮
+                                    {% endif %}
+                                </p>
                                 {% if product.description %}
                                     <p class="card-text">{{ product.description }}</p>
                                 {% endif %}
@@ -49,5 +44,4 @@
             </div>
         </section>
     </main>
-</body>
-</html>
+{% endblock %}
