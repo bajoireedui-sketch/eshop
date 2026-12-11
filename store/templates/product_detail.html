@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <main class="container py-5">
+        <a class="btn btn-outline-secondary mb-4" href="{% url 'home' %}#products">Бүх бараа</a>
+        <article class="row align-items-center g-5">
+            {% if product.image or product.catalog_image %}
+                <div class="col-md-6">
+                    <img class="img-fluid d-block mx-auto" width="480" height="480" style="aspect-ratio: 1; object-fit: contain"
+                         src="{% if product.image %}{{ product.image.url }}{% else %}{% static product.catalog_image %}{% endif %}"
+                         alt="{{ product.name }}">
+                </div>
+            {% endif %}
+            <div class="col-md-6">
+                <p class="text-muted mb-2">{{ product.category.name }}</p>
+                <h1 class="mb-3">{{ product.name }}</h1>
+                <p class="fs-4">
+                    {% if product.is_sale and product.sale_price != None %}
+                        <span class="badge bg-danger">Хямдарсан</span>
+                        <s class="text-muted">{{ product.price|floatformat:'-2g' }} ₮</s>
+                        <strong>{{ product.sale_price|floatformat:'-2g' }} ₮</strong>
+                    {% else %}
+                        {{ product.price|floatformat:'-2g' }} ₮
+                    {% endif %}
+                </p>
+                {% if product.description %}
+                    <p>{{ product.description|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+        </article>
+    </main>
+{% endblock %}

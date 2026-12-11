@@ -72,3 +72,8 @@ class Order(models.Model):
 
     def __str__(self):
         return f"{self.product} - {self.quantity}"
+
+
+class ProductImage(models.Model):
+    name = models.CharField(max_length=100, primary_key=True)
+    data = models.BinaryField(editable=False)

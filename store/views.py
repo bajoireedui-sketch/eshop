@@ -1,6 +1,9 @@
-from django.shortcuts import render
+from mimetypes import guess_type
 
-from .models import Product
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, render
+
+from .models import Product, ProductImage
 
 
 CATALOG_IMAGES = {
@@ -20,3 +23,20 @@ def home(request):
 
 def about(request):
     return render(request, "about.html")
+
+
+def product_detail(request, pk):
+    product = get_object_or_404(Product.objects.select_related("category"), pk=pk)
+    product.catalog_image = CATALOG_IMAGES.get(product.name)
+    return render(request, "product_detail.html", {"product": product})
+
+
+def product_image(request, name):
+    photo = get_object_or_404(ProductImage, pk=name)
+    content_type = guess_type(name)[0]
+    if content_type not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
+        content_type = "application/octet-stream"
+    return HttpResponse(bytes(photo.data), content_type=content_type, headers={
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+    })

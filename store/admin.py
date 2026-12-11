@@ -34,7 +34,24 @@ class CustomerAdmin(admin.ModelAdmin):
     form = CustomerAdminForm
 
 
+class ProductAdminForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = "__all__"
+
+    def clean_image(self):
+        image = self.cleaned_data["image"]
+        if "image" in self.changed_data and image:
+            if image.image.format not in {"JPEG", "PNG", "WEBP", "GIF", "AVIF"}:
+                raise forms.ValidationError("JPEG, PNG, WebP, GIF эсвэл AVIF зураг оруулна уу.")
+            if image.size > 2 * 1024 * 1024:
+                raise forms.ValidationError("Зургийн хэмжээ 2 МБ-аас ихгүй байна.")
+        return image
+
+
 admin.site.register(Category)
 admin.site.register(Customer, CustomerAdmin)
 admin.site.register(Order)
-admin.site.register(Product)
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    form = ProductAdminForm

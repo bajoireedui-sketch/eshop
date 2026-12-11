@@ -36,6 +36,9 @@
                                     <p class="card-text">{{ product.description }}</p>
                                 {% endif %}
                             </div>
+                            <div class="card-footer bg-transparent border-0 text-center pb-4">
+                                <a class="btn btn-outline-dark" href="{% url 'product_detail' product.pk %}">Дэлгэрэнгүй</a>
+                            </div>
                         </div>
                     </article>
                 {% empty %}
